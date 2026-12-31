@@ -28,6 +28,8 @@ SOURCES = [
 
 FENCE = re.compile(r"^(\s*)(```+|~~~+)")
 ITEM = re.compile(r"^(\s*)([-*+]|\d+[.)])(\s+)")
+# the line in the READMEs that leads to this website, not needed on the website itself
+OWN_LINK = "All documentation, with search: [docs.phraselock.com](https://docs.phraselock.com)\n\n"
 MERMAID = "vendor/mermaid/mermaid.min.js"   # without it the website generator loads it from unpkg.com
 LINK = re.compile(r"(\]\()([^)\s]+)(\))")
 
@@ -114,7 +116,7 @@ for site, folders, repo, files in SOURCES:
             with open(os.path.join(folder, name), encoding="utf-8") as f:
                 text = f.read()
             with open(target, "w", encoding="utf-8") as f:
-                f.write(adapt(text, repo, name))
+                f.write(adapt(text.replace(OWN_LINK, ""), repo, name))
         else:
             shutil.copyfile(os.path.join(folder, name), target)
     print(f"{site}: {len(files)} files from {folder}")
