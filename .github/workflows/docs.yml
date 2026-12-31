@@ -1,0 +1,43 @@
+# Builds the website and publishes it with GitHub Pages:
+# after a push to this repository, every night, and by hand (Actions > Documentation > Run workflow).
+name: Documentation
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7
+        with:
+          repository: phraselock/PhraseLock-Bridge
+          path: sources/PhraseLock-Bridge
+      - uses: actions/checkout@v7
+        with:
+          repository: phraselock/PhraseLock-Admin
+          path: sources/PhraseLock-Admin
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - run: pip install -r requirements.txt
+      - run: python3 fetch.py sources
+      - run: zensical build --clean
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+      - uses: actions/deploy-pages@v5
+        id: deployment

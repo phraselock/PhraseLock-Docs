@@ -1,0 +1,63 @@
+[project]
+site_name = "PhraseLock documentation"
+site_url = "https://docs.phraselock.com/"
+docs_dir = "content"
+site_dir = "site"
+
+nav = [
+  { "Home" = "index.md" },
+  { "Installation" = [
+    { "Prerequisites" = "bridge/docs/prerequisites.md" },
+    { "Install the server" = "bridge/README.md" },
+    { "Files on the server" = "bridge/docs/server-files.md" },
+  ] },
+  { "Administration" = [
+    { "Admin UI" = "admin/README.md" },
+    { "Users and SmartCards" = "admin/docs/users-and-smartcards.md" },
+    { "FIDO2 login (passkeys)" = "admin/docs/fido2.md" },
+    { "Certificates" = "admin/docs/certificates.md" },
+    { "Database and key encryption" = "admin/docs/database.md" },
+  ] },
+  { "Development and lab" = [
+    { "Languages, development, release" = "admin/docs/development.md" },
+    { "SmartCard PKI scripts" = "admin/scripts/smartcard/README.md" },
+    { "Samba lab domain controller" = "admin/docs/smartcard-lab-samba.md" },
+  ] },
+]
+
+[project.theme]
+language = "en"
+font = false      # no fonts from Google
+features = [
+  "content.code.copy",
+  "navigation.footer",
+  "navigation.path",
+  "navigation.sections",
+  "navigation.top",
+  "search.highlight",
+]
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: light)"
+scheme = "default"
+toggle.icon = "lucide/sun"
+toggle.name = "Switch to dark mode"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: dark)"
+scheme = "slate"
+toggle.icon = "lucide/moon"
+toggle.name = "Switch to light mode"
+
+[project.markdown_extensions]
+attr_list = {}
+tables = {}
+toc.permalink = true
+toc.slugify = { object = "pymdownx.slugs.slugify", kwds = { case = "lower" } }
+pymdownx.betterem = {}
+pymdownx.highlight.pygments_lang_class = true
+pymdownx.magiclink = {}
+pymdownx.tilde.subscript = false
+pymdownx.superfences.custom_fences = [
+  { name = "mermaid", class = "mermaid", format = "pymdownx.superfences.fence_code_format" },
+]

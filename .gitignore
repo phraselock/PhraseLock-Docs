@@ -1,0 +1,7 @@
+.venv/
+site/
+.cache/
+content/bridge/
+content/admin/
+.DS_Store
+sources/
